@@ -1,0 +1,28 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
+import time
+browser = webdriver.Chrome()
+browser.get("http://automationexercise.com")
+browser.find_element(By.XPATH, "//a/i[@class='fa fa-lock']").click()
+time.sleep(1)
+browser.find_element(By.NAME,"name").send_keys("sachin")
+#browser.find_element(By.NAME,"email").send_keys("sachinsk@gmail.com")
+browser.find_element(By.XPATH, "//input[@data-qa='signup-email']").send_keys("sachinsk@gmail.com")
+browser.find_element(By.XPATH, "//button[@data-qa='signup-button']").click()
+browser.find_element(By.CLASS_NAME, "radio").click()
+browser.find_element(By.XPATH, "//input[@class='form-control']").send_keys("@sachinsk18")
+Select(browser.find_element(By.ID,"days")).select_by_value("17")
+Select(browser.find_element(By.ID,"months")).select_by_visible_text("August")
+Select(browser.find_element(By.ID,"years    ")).select_by_value("2002")
+browser.find_element(By.NAME,"newsletter").click()
+browser.find_element(By.NAME,"optin").click()
+time.sleep(3)
+browser.find_element(By.NAME,"first_name").send_keys("sachin")
+browser.find_element(By.NAME,"last_name").send_keys("sk")
+browser.find_element(By.NAME,"company").send_keys("Harman")
+browser.find_element(By.NAME,"address1").send_keys("Chadchan")
+Select(browser.find_element(By.NAME,"country")).select_by_value("India")
+browser.find_element(By.NAME,"state").send_keys("karnataka")
+browser.find_element(By.NAME,"zipcode").send_keys("91934")
+browser.close()
